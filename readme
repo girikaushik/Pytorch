@@ -1,0 +1,133 @@
+# XOR Neural Network using PyTorch
+
+This repository contains my implementation of a simple Neural Network in **PyTorch** to solve the classic **XOR problem**.
+
+The objective of this project is to understand how neural networks are built and trained using PyTorch, including forward propagation, backpropagation, loss computation, and gradient-based optimization.
+
+---
+
+## Project Overview
+
+The XOR (Exclusive OR) problem is a fundamental machine learning problem because it **cannot be solved by a single-layer perceptron**. It requires at least one hidden layer, making it a classic example for understanding neural networks.
+
+Truth Table:
+
+| Input A | Input B | Output |
+|---------|---------|--------|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+---
+
+## What I Learned
+
+- Building a Neural Network using `torch.nn.Module`
+- Understanding `__init__()` and `forward()`
+- Linear Layers (`nn.Linear`)
+- Sigmoid Activation Function
+- Forward Propagation
+- Mean Squared Error (MSE) Loss
+- Backpropagation using `loss.backward()`
+- Gradient Descent using `torch.optim.SGD`
+- Training Loop
+- Model Inference (Testing)
+- Tensor operations in PyTorch
+
+---
+
+## Network Architecture
+
+```
+Input (2)
+
+↓
+
+Linear Layer (2 → 4)
+
+↓
+
+Sigmoid
+
+↓
+
+Linear Layer (4 → 1)
+
+↓
+
+Sigmoid
+
+↓
+
+Prediction
+```
+
+---
+
+## Technologies Used
+
+- Python
+- NumPy
+- PyTorch
+
+---
+
+## Training
+
+The model is trained using:
+
+- Optimizer: Stochastic Gradient Descent (SGD)
+- Loss Function: Mean Squared Error (MSE)
+- Epochs: 10,000
+- Learning Rate: 2.0
+
+---
+
+## Sample Prediction
+
+```
+Input: [0,0] → Prediction: 0.01
+
+Input: [0,1] → Prediction: 0.99
+
+Input: [1,0] → Prediction: 0.99
+
+Input: [1,1] → Prediction: 0.01
+```
+
+The trained model successfully learns the XOR function.
+
+---
+
+## Repository Contents
+
+```
+├── XOR_torch.ipynb
+└── README.md
+```
+
+---
+
+## Purpose
+
+This project was created as part of my AI/ML learning journey to build a strong understanding of neural networks before moving on to Transformers, LLMs, Retrieval-Augmented Generation (RAG), AI Agents, and modern Generative AI applications.
+
+---
+
+## Future Improvements
+
+- Binary Cross Entropy Loss
+- ReLU Activation
+- Adam Optimizer
+- Decision Boundary Visualization
+- GPU Training
+- Multi-layer Neural Networks
+
+---
+
+## Author
+
+**Kaushik Kumar Giri*
+
+AI & Machine Learning Enthusiast
