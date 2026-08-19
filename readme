@@ -1,133 +1,377 @@
-# XOR Neural Network using PyTorch
+# 🧠 XOR Neural Network with PyTorch
 
-This repository contains my implementation of a simple Neural Network in **PyTorch** to solve the classic **XOR problem**.
+A simple neural network built with **PyTorch** to solve the classic **XOR (exclusive OR) problem**.
 
-The objective of this project is to understand how neural networks are built and trained using PyTorch, including forward propagation, backpropagation, loss computation, and gradient-based optimization.
+This project is designed to understand the fundamentals of neural-network training, including:
+
+- Forward propagation
+- Loss calculation
+- Backpropagation
+- Gradient descent
+- Weight updates
+- PyTorch tensors
+- Neural-network layers
+- Model evaluation
 
 ---
 
-## Project Overview
+## 🔀 The XOR Problem
 
-The XOR (Exclusive OR) problem is a fundamental machine learning problem because it **cannot be solved by a single-layer perceptron**. It requires at least one hidden layer, making it a classic example for understanding neural networks.
+XOR returns `1` when the two inputs are different and `0` when they are the same.
 
-Truth Table:
-
-| Input A | Input B | Output |
-|---------|---------|--------|
+| Input A | Input B | XOR Output |
+|---:|---:|---:|
 | 0 | 0 | 0 |
 | 0 | 1 | 1 |
 | 1 | 0 | 1 |
 | 1 | 1 | 0 |
 
----
+The problem is interesting because XOR is **not linearly separable**.
 
-## What I Learned
+A single linear layer cannot correctly learn this relationship.
 
-- Building a Neural Network using `torch.nn.Module`
-- Understanding `__init__()` and `forward()`
-- Linear Layers (`nn.Linear`)
-- Sigmoid Activation Function
-- Forward Propagation
-- Mean Squared Error (MSE) Loss
-- Backpropagation using `loss.backward()`
-- Gradient Descent using `torch.optim.SGD`
-- Training Loop
-- Model Inference (Testing)
-- Tensor operations in PyTorch
+Therefore, we introduce a **hidden layer**.
 
 ---
 
-## Network Architecture
+## 🧠 Neural Network Architecture
 
+The network contains:
+
+```text
+Input Layer
+   2 neurons
+      │
+      ▼
+Hidden Layer
+   4 neurons
+      │
+   Sigmoid
+      │
+      ▼
+Output Layer
+   1 neuron
+      │
+   Sigmoid
+      │
+      ▼
+   XOR Output
 ```
-Input (2)
 
-↓
+### Architecture
 
-Linear Layer (2 → 4)
+```python
+self.hidden = nn.Linear(2, 4)
+self.output = nn.Linear(4, 1)
+```
 
-↓
+Therefore:
 
-Sigmoid
+```text
+2 inputs → 4 hidden neurons → 1 output
+```
 
-↓
+---
 
-Linear Layer (4 → 1)
+## ⚙️ Model Implementation
 
-↓
+The neural network is implemented using PyTorch's `nn.Module`:
 
-Sigmoid
+```python
+class XORnet(nn.Module):
 
-↓
+    def __init__(self):
+        super(XORnet, self).__init__()
 
+        self.hidden = nn.Linear(2, 4)
+        self.output = nn.Linear(4, 1)
+        self.sigmoid = nn.Sigmoid()
+
+    def forward(self, x):
+
+        x = self.sigmoid(self.hidden(x))
+        x = self.sigmoid(self.output(x))
+
+        return x
+```
+
+The hidden and output layers use the **Sigmoid activation function**.
+
+---
+
+## 🔄 Training Process
+
+The training loop demonstrates the fundamental neural-network learning process.
+
+```text
+Input
+  ↓
+Forward Pass
+  ↓
 Prediction
+  ↓
+Calculate Loss
+  ↓
+Backpropagation
+  ↓
+Calculate Gradients
+  ↓
+Update Weights
+  ↓
+Repeat
+```
+
+The model is trained for **10,000 iterations**.
+
+```python
+for i in range(10000):
+
+    prediction = model(X_tensor)
+
+    loss = criterion(
+        prediction,
+        y_tensor
+    )
+
+    optimizer.zero_grad()
+
+    loss.backward()
+
+    optimizer.step()
 ```
 
 ---
 
-## Technologies Used
+## 📉 Loss Function
 
-- Python
-- NumPy
-- PyTorch
+The project uses **Mean Squared Error (MSE)**:
 
----
-
-## Training
-
-The model is trained using:
-
-- Optimizer: Stochastic Gradient Descent (SGD)
-- Loss Function: Mean Squared Error (MSE)
-- Epochs: 10,000
-- Learning Rate: 2.0
-
----
-
-## Sample Prediction
-
-```
-Input: [0,0] → Prediction: 0.01
-
-Input: [0,1] → Prediction: 0.99
-
-Input: [1,0] → Prediction: 0.99
-
-Input: [1,1] → Prediction: 0.01
+```python
+criterion = nn.MSELoss()
 ```
 
-The trained model successfully learns the XOR function.
+The loss measures the difference between:
 
----
-
-## Repository Contents
-
-```
-├── XOR_torch.ipynb
-└── README.md
+```text
+Model Prediction
+        vs
+Actual XOR Output
 ```
 
----
-
-## Purpose
-
-This project was created as part of my AI/ML learning journey to build a strong understanding of neural networks before moving on to Transformers, LLMs, Retrieval-Augmented Generation (RAG), AI Agents, and modern Generative AI applications.
+As training progresses, the optimizer attempts to minimize this error.
 
 ---
 
-## Future Improvements
+## 🚀 Optimizer
 
-- Binary Cross Entropy Loss
-- ReLU Activation
-- Adam Optimizer
-- Decision Boundary Visualization
-- GPU Training
-- Multi-layer Neural Networks
+The project uses **Stochastic Gradient Descent (SGD)**:
+
+```python
+optimizer = optim.SGD(
+    model.parameters(),
+    lr=2.0
+)
+```
+
+The optimizer updates the network's weights using gradients calculated during backpropagation.
 
 ---
 
-## Author
+## 🔥 Understanding Backpropagation
 
-**Kaushik Kumar Giri*
+One of the main goals of this project is understanding what happens internally during training.
 
-AI & Machine Learning Enthusiast
+### `zero_grad()`
+
+```python
+optimizer.zero_grad()
+```
+
+Clears gradients from the previous training iteration.
+
+### `backward()`
+
+```python
+loss.backward()
+```
+
+Calculates gradients of the loss with respect to the model parameters.
+
+This is the **backpropagation step**.
+
+### `step()`
+
+```python
+optimizer.step()
+```
+
+Uses those gradients to update the model's weights.
+
+So:
+
+```text
+loss.backward()
+      ↓
+Calculate gradients
+      ↓
+optimizer.step()
+      ↓
+Update weights
+```
+
+---
+
+## 🧪 Testing
+
+After training, the model is switched to evaluation mode:
+
+```python
+model.eval()
+```
+
+A test input is provided:
+
+```python
+test = torch.FloatTensor([[0, 1]])
+```
+
+The expected XOR output is:
+
+```text
+1
+```
+
+The trained model produced:
+
+```text
+Probability: 0.98895
+Prediction: 1
+```
+
+The model therefore correctly learned the `[0,1] → 1` XOR relationship.
+
+---
+
+## 📊 Example
+
+For:
+
+```text
+Input: [0, 1]
+```
+
+The network produces approximately:
+
+```text
+Probability: 0.989
+```
+
+Since:
+
+```text
+0.989 ≥ 0.5
+```
+
+the final prediction becomes:
+
+```text
+Prediction: 1
+```
+
+---
+
+## 🛠️ Technologies
+
+- 🐍 Python
+- 🔥 PyTorch
+- 🔢 NumPy
+- 🧠 Neural Networks
+- 📐 Gradient Descent
+- 🔄 Backpropagation
+
+---
+
+## 📁 Project Structure
+
+```text
+XOR-Neural-Network/
+│
+├── XOR.ipynb
+├── README.md
+└── requirements.txt
+```
+
+---
+
+## ⚙️ Installation
+
+Install the required dependencies:
+
+```bash
+pip install torch numpy
+```
+
+Or run the notebook directly in **Google Colab**.
+
+---
+
+## 🎯 Learning Objectives
+
+This project was built primarily to understand the mechanics behind neural-network training rather than to solve a complex real-world dataset.
+
+Key concepts explored:
+
+```text
+Neural Network
+      ↓
+Forward Propagation
+      ↓
+Loss Function
+      ↓
+Backpropagation
+      ↓
+Gradients
+      ↓
+Gradient Descent
+      ↓
+Weight Updates
+      ↓
+Learning
+```
+
+---
+
+## 🔮 Possible Experiments
+
+The project can be extended by experimenting with:
+
+- [ ] Different hidden-layer sizes
+- [ ] Different learning rates
+- [ ] ReLU vs Sigmoid
+- [ ] Adam vs SGD
+- [ ] Different loss functions
+- [ ] Visualizing the loss curve
+- [ ] Visualizing the XOR decision boundary
+- [ ] Manually implementing backpropagation
+- [ ] Removing the hidden layer and observing failure
+- [ ] Adding additional hidden layers
+
+---
+
+## 💡 Why XOR?
+
+XOR is one of the classic demonstrations of why **hidden layers and nonlinear activation functions** are important.
+
+It provides a very small dataset where the entire learning process can be inspected and understood.
+
+This makes it a useful stepping stone toward understanding larger neural networks, deep learning architectures, and eventually **Transformers and LLMs**.
+
+---
+
+## 👨‍💻 Author
+
+**Kaushik Kumar Giri**
+
+Exploring:
+
+`Neural Networks` · `PyTorch` · `Deep Learning` · `Transformers` · `LLMs` · `Agentic AI`
